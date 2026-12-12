@@ -7,7 +7,7 @@ from Bio import SeqIO
 from scipy.stats import linregress
 
 # Read sequences
-file_path = "Data/combined_sequences.fasta"
+file_path = "Output/Sequences/combined_sequences.fasta"
 all_sequences = list(SeqIO.parse(file_path, "fasta"))
 
 # Get representative sequence ids

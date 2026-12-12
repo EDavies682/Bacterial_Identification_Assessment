@@ -92,14 +92,14 @@ cluster_plot <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Clusters)) +
     colour = "Cluster"
   ) +
   theme_classic()
-ggsave("Output/Figures/cluster_plot.png",
+ggsave("Output/Figures/cluster_means.png",
        cluster_plot, width = 12, heigh = 8, dpi = 300)
 
 # Get the means for each cluster
 cluster_means <- aggregate(pcoa_df[, paste0("PCoA", 1:4)],
                            list(Clusters = pcoa_df$Clusters), mean)
 
-ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Clusters)) +
+cluster_both <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Clusters)) +
   
   stat_ellipse(type = "norm",
                geom = "polygon",
@@ -134,6 +134,8 @@ ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Clusters)) +
   ) +
   
   theme_gray()
+ggsave("Output/Figures/cluster_means_family.png",
+       cluster_both, width = 12, heigh = 8, dpi = 300)
 
 # Find closest sequence to average of each cluster and save for later
 pcoa_df |>

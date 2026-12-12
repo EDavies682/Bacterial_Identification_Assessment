@@ -1,5 +1,0 @@
-seq065
-seq071
-seq025
-seq063
-seq058

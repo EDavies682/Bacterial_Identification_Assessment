@@ -1,44 +1,28 @@
 
 # Install and load packages
 
-pkgs <- c("ape", "phangorn", "phytools", "ggplot2", "cluster", "tidyverse", "patchwork", "BiocManager")
-
-bioc_pkgs <- c("DECIPHER")
-
-all_pkgs <- c(pkgs, bioc_pkgs)
+pkgs <- c("ape", "Biostrings", "phangorn", "phytools", "ggplot2", "cluster", "tidyverse", "patchwork")
 
 install_and_load <- function(pkg) {
   if (!requireNamespace(pkg, quietly = TRUE)) {
-    
-    if (pkg %in% bioc_pkgs) {
-      BiocManager::install(pkg)
-    } else if (pkg %in% retic_pkgs) {
-      py_install(pkg)
-    } else {
-      install.packages(pkg)
-    }
+    install.packages(pkgs)
   }
   library(pkg, character.only = TRUE)
 }
 
-invisible(lapply(all_pkgs, install_and_load))
+invisible(lapply(pkgs, install_and_load))
 
-# Read in the sequences as a string set
-string_sequences <- readDNAStringSet("Data/combined_sequences.fasta")
-
-# Align the sequences
-aligned_sequences <- AlignSeqs(string_sequences, verbose = FALSE)
-
-# Convert the sequences from a string set to a matrix
-aligned_sequences <- as.DNAbin(aligned_sequences)
+# Read in DNA sequences
+string_sequences <- readDNAStringSet("Output/Sequences/DNA_alignment.fasta")
+aligned_sequences <- as.DNAbin(string_sequences)
 
 # Read in the csv showing which sequences were found at which outlets
-outlet_info <- read.csv("Data/sequence_outlets.csv")
+outlet_info <- read.csv("Output/Tables/sequence_outlets.csv")
 
 # Visualise the alignment of the sequences and save as png
 
 png("Output/Figures/alignment_vis.png",
-    width = 3000, height = 2000, res = 500)
+    width = 3000, height = 3000, res = 500)
 
 image(
   aligned_sequences,

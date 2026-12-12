@@ -1,0 +1,146 @@
+---
+title: "Tree"
+author: "Eleanor Davies"
+date: "2026-12-09"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r libraries}
+
+pkgs <- c("ape", "phangorn", "phytools", "ggplot2", "tidyverse", "treesurgeon")
+
+install_and_load <- function(pkg) {
+  if (!requireNamespace(pkg, quietly = TRUE)) {
+    install.packages(pkgs)
+  }
+  library(pkg, character.only = TRUE)
+}
+
+invisible(lapply(pkgs, install_and_load))
+
+```
+
+```{r load}
+
+# Read in DNA sequences
+aligned_prots <- read.FASTA("../Output/Sequences/aligned_proteins.fasta", type = "AA")
+
+```
+
+Phangorn has several amino acid substitution models available. The JTT, WAG and LG empirical substitution models are frequently used in phylogenetics. While trained on eukaryotic nuclear proteins, these were taken from multiple taxa, so these models are more suitable than others for handling our data, which contains sequences from different phyla of bacteria.
+
+Looking at AICcw values, corrected for the small size of the dataset and weighted against other models.
+
+```{r subTest}
+
+modelTest(aligned_prots, tree = NULL, model = c("JTT", "WAG", "LG"), G = TRUE, I = TRUE,
+  FREQ = FALSE, k = 4, control = pml.control(epsilon = 1e-08, maxit = 10,
+  trace = 1), multicore = FALSE, mc.cores = NULL)
+
+```
+
+We like LG+G(4)+I. The plus G allows substitution rates to vary across sites, which fits the gene, and the 4 is the number of discrete gamma rate categories used.
+
+```{r WAG}
+
+LG_dist <- dist.ml(aligned_prots, model = "LG", k = 4, )
+
+```
+
+
+Neighbour joining (nj) is a fast algorithm that builds a tree step by step, at each step joining the pair (or cluster) of sequences that best satisfies the criterion based on their distances from one another and from all other sequences.
+
+```{r NJ}
+
+nj_tree <- nj(LG_dist)
+
+OG <- which(nj_tree$tip.label == "MIQ4461479.1 MAG: DNA-directed RNA polymerase subunit beta [Anaerolineales bacterium]")
+
+rooted_nj_tree <- root_node(nj_tree, OG)
+
+rooted_nj_tree$tip.label <- sub(" .*DNA-directed RNA polymerase subunit beta", " ", nj_tree$tip.label)
+
+plot(rooted_nj_tree, cex = 0.6, no.margin = TRUE, lab4ut = "axial")
+
+```
+
+An alternative approach to NJ is maximum likelihood (ML).
+
+Advantages of ML:
+- While NJ treads every distance as equally reliable, ML, down-weighs the distances between distantly related sequences, as they are less reliable
+- Saturated sites where the observed nucleotides are almost equelly probably under any tree contribute little to distinguising between trees
+- ML assigns a likelihood score to every canditate tree, allowing relationships to be evaluated explicitly and alternative models to be compared statistically
+
+However, ML is more computationally demanding than NJ.
+
+Estimating an ML tree using LG predicted distances:
+
+
+```{r}
+
+# Convert the alignment to phyDat format
+pdat <- as.phyDat(aligned_prots)
+
+# Calculate the likelihood of the neighbour-joining tree
+fit <- pml(nj_tree, data = pdat, model = "LG")
+
+# Optimise the tree using maximum likelihood
+ml_tree <- optim.pml(
+  fit,
+  rearrangement = "NNI"
+)
+
+# Root the tree
+rooted_ml_tree <- root_node(nj_tree, OG)
+
+```
+
+#### <br>
+### Assessing support for the tree using bootstrapping
+
+Bootstrap resampling can be applied to assess how consistently the data support the inferred relationships. Ideally, at least 1,000 bootstrap replicates are required to obtain stable estimates of support. However, ML bootstrapping is computationally expensive because each resample dataset requires a tree to be estimated. We will be using 100 here because we are impatient.
+
+```{r bootstrap}
+
+# Get bootstrap replicates
+bs <- bootstrap.pml(ml_tree, bs = 100, multicore = T, optNni = TRUE,
+                    control = pml.control(trace = 0))
+
+# Get bootstrap support
+booted_ml_tree <- clade_support(trees = bs, con = rooted_ml_tree, digits = 2)
+
+# Plot tree and supported values
+plot(booted_ml_tree, cex = 0.6, no.margin = TRUE, use.edge.length = F)
+nodelabels(text = booted_JCtree$node.label, col = "darkred", cex = 0.6,
+           frame = "rect", bg = "white")
+
+```
+
+```{r visualise}
+
+rooted_ml_tree$tip.label <- sub(" .*DNA-directed RNA polymerase subunit beta", " ", nj_tree$tip.label)
+
+plot(rooted_ml_tree, cex = 0.6, no.margin = TRUE)
+
+# Visualising the differences between the NJ and ML tree
+
+t1 <- rooted_nj_tree
+t2 <- rooted_ml_tree
+
+t1$edge.length <- NULL
+t2$edge.length <- NULL
+
+obj <- cophylo(t1, t2)
+
+plot(obj, link.type = "curved", link.lwd = 3, link.lty = "solid",
+     link.col = make.transparent("steelblue", 0.7), fsize = 0.3,
+     use.edge.lengths = F)
+
+```
+
+That's nice.
+

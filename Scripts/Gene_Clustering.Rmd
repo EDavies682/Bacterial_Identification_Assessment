@@ -17,7 +17,18 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, results = 
 
 # Install and load packages
 
-pkgs <- c("ape", "phangorn", "phytools", "ggplot2", "cluster", "pheatmap", "tidyverse", "patchwork", "BiocManager", "reticulate")
+loaders <- c("BiocManager", "reticulate")
+
+pre_install_and_load <- function(pkg) {
+  if (!requireNamespace(pkg, quietly = TRUE)) {
+    install.packages()
+  }
+  library(pkg, character.only = TRUE)
+}
+
+invisible(lapply(pkgs, pre_install_and_load))
+
+pkgs <- c("ape", "phangorn", "phytools", "ggplot2", "cluster", "pheatmap", "tidyverse", "patchwork")
 
 bioc_pkgs <- c("DECIPHER")
 
