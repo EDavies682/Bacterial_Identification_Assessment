@@ -232,10 +232,10 @@ closest_resid |>
     "Outlet Most Associated with Cluster" = Outlet.most.associated.with.cluster
   ) -> sorted_resid
 
-write.csv(sorted_resid, "Output/tables/repseq_summary.csv")
+write.csv(sorted_resid, "Output/Tables/repseq_summary.csv")
 
 rep_sequences <- closest_resid$`Sequence closest to cluster mean`
-writeLines(rep_sequences, "Output/tables/rep_seq_ids.txt")
+writeLines(rep_sequences, "Output/Tables/rep_seq_ids.txt")
 
 
 
