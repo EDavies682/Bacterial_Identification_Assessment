@@ -18,7 +18,7 @@ script1_info = pd.DataFrame([
     {"int": "bash", "script":"Scripts/sort_files.sh",
      "job": "combine all FASTA files and record what outlets each sequence belongs to.",
      "type": "script"},
-    {"int": "mafft", "script": "mafft --auto --adjustdirection --preservecase Output/Sequences/combined_sequences.fasta > Output/Sequences/DNA_alignment.fasta",
+    {"int": "mafft", "script": "mafft --auto --adjustdirection Output/Sequences/combined_sequences.fasta > Output/Sequences/DNA_alignment.fasta",
      "job": "Runs msa on the sequences using mafft",
      "type": "command"},
     {"int": "Rscript", "script": "Scripts/JC69_PCoA.R",
@@ -97,7 +97,7 @@ def pause():
             print("Unrecognised input. Please type 'resume' to continue or 'end' to terminate:")
     
 
-# Whether to run full pipeline or only the second half
+## Whether to run full pipeline or only the second half
 
 # Only one argument allowed: either "second" or "nostop"
 if len(sys.argv) == 2 and sys.argv[1] != "second" and sys.argv[1] != "nostop" or len(sys.argv) > 2:
@@ -115,7 +115,7 @@ elif sys.argv[1] == "nostop":
 
 # If the argument "second" is used, only this second part will run.
 
-rep_file = open("Output/Sequences/Representatives/rep_ids.txt")
+rep_file = open("Output/Sequences/References/rep_ids.txt")
 
 rep_list = rep_file.read().splitlines()
 
@@ -123,7 +123,7 @@ for i, x in enumerate(rep_list):
     
     print("Downloading", x)
     
-    acc_com = "efetch -db protein -id " + x + " -format fasta > Output/Sequences/Representatives/" + x + ".fasta"
+    acc_com = "efetch -db protein -id " + x + " -format fasta > Output/Sequences/References/" + x + ".fasta"
     
     if call(acc_com, shell = True) != 0:
         print("Error: unable to download protein with accession", x)

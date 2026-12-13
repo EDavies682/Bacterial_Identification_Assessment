@@ -13,6 +13,8 @@ invisible(lapply(pkgs, install_and_load))
 # Read in DNA sequences
 aligned_prots <- read.FASTA("Output/Sequences/aligned_proteins.fasta", type = "AA")
 
+outgroup
+
 # Test three models
 model_results <- modelTest(aligned_prots, tree = NULL, model = c("JTT", "WAG", "LG"), G = FALSE, I = FALSE) |>
   as.data.frame()
@@ -28,8 +30,11 @@ prot_dist <- dist.ml(aligned_prots, model = best_model)
 # Neighbour-joining tree
 nj_tree <- nj(prot_dist)
 
-OG <- which(nj_tree$tip.label == "MIQ4461479.1 MAG: DNA-directed RNA polymerase subunit beta [Anaerolineales bacterium]")
+# Last sequence is the outgroup
+len <- length(aligned_prots)
 
+OG <- names(aligned_prots)[len]
+  
 rooted_nj_tree <- root_node(nj_tree, OG)
 
 rooted_nj_tree$tip.label <- sub(" .*DNA-directed RNA polymerase subunit beta", " ", nj_tree$tip.label)
