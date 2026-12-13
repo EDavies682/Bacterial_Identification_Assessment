@@ -80,7 +80,7 @@ def pause():
     print("To continue, run blastp on NCBI, record accession ids of representative sequences & outgroup in a text file named rep_ids.txt, seperating each id with a new line. Then place rep_ids.txt in Output/Sequences/Representatives. Once you have done this, type 'resume' to continue. \n")
     print("To stop here, type 'end' to stop the programme. \n")
 
-    blast_reps = Path("Output/Sequences/Representatives")
+    blast_reps = Path("Output/Sequences/References")
 
     while True:
         next_step = input(">> ").strip().lower()
