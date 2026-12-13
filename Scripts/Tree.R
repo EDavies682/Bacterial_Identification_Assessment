@@ -17,7 +17,7 @@ aligned_prots <- read.FASTA("Output/Sequences/aligned_proteins.fasta", type = "A
 model_results <- modelTest(aligned_prots, tree = NULL, model = c("JTT", "WAG", "LG"), G = FALSE, I = FALSE) |>
   as.data.frame()
 
-write.csv(model_results, "Output/tables/distance_models.csv")
+write.csv(model_results, "Output/Tables/distance_models.csv")
 
 # Pick the model with highest AICcw
 best_model <- model_results[which.max(model_results$AICcw), 1]
