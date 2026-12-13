@@ -22,7 +22,7 @@ outlet_info <- read.csv("Output/Tables/sequence_outlets.csv")
 # Visualise the alignment of the sequences and save as png
 
 png("Output/Figures/alignment_vis.png",
-    width = 3000, height = 3000, res = 500)
+    width = 3000, height = 4000, res = 500)
 
 image(
   aligned_sequences,

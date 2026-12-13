@@ -50,7 +50,7 @@ dev.off()
 pdat <- as.phyDat(aligned_prots)
 
 # Calculate the likelihood of the neighbour-joining tree
-fit <- pml(nj_tree, data = pdat, model = "LG")
+fit <- pml(nj_tree, data = pdat, model = best_model)
 
 # Optimise the tree using maximum likelihood
 ml_tree <- optim.pml(
@@ -59,7 +59,7 @@ ml_tree <- optim.pml(
 )
 
 # Root the tree
-rooted_ml_tree <- root_node(nj_tree, OG)
+rooted_ml_tree <- root_node(ml_tree$tree, OG)
 
 # Get bootstrap replicates
 bs <- bootstrap.pml(ml_tree, bs = 100, multicore = T, optNni = TRUE,
@@ -70,7 +70,7 @@ booted_ml_tree <- clade_support(trees = bs, con = rooted_ml_tree, digits = 2)
 
 # Plot tree and supported values
 
-booted_ml_tree$tip.label <- sub(" .*DNA-directed RNA polymerase subunit beta", " ", nj_tree$tip.label)
+booted_ml_tree$tip.label <- sub(" .*DNA-directed RNA polymerase subunit beta", " ", booted_ml_tree$tip.label)
 
 png("Output/Figures/ml_tree.png",
     width = 4000, height = 5000, res = 500)

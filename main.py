@@ -95,25 +95,7 @@ def pause():
             sys.exit(0)
         else:
             print("Unrecognised input. Please type 'resume' to continue or 'end' to terminate:")
-
-
-# Run mafft
-def runmafft():
     
-    rep_file = open("Output/Sequences/Representatives/rep_ids.txt")
-
-    rep_list = rep_file.read().splitlines()
-    
-    for i, x in enumerate(rep_list):
-        
-        print("Downloading", x)
-        
-        acc_com = "efetch -db protein -id " + x + " -format fasta > Output/Sequences/Representatives/" + x + ".fasta"
-        
-        if call(acc_com, shell = True) != 0:
-            print("Error: unable to download protein with accession", x)
-            sys.exit(1)
-
 
 # Whether to run full pipeline or only the second half
 
@@ -133,7 +115,19 @@ elif sys.argv[1] == "nostop":
 
 # If the argument "second" is used, only this second part will run.
 
-# runmafft()
+rep_file = open("Output/Sequences/Representatives/rep_ids.txt")
+
+rep_list = rep_file.read().splitlines()
+
+for i, x in enumerate(rep_list):
+    
+    print("Downloading", x)
+    
+    acc_com = "efetch -db protein -id " + x + " -format fasta > Output/Sequences/Representatives/" + x + ".fasta"
+    
+    if call(acc_com, shell = True) != 0:
+        print("Error: unable to download protein with accession", x)
+        sys.exit(1)
 
 run_scripts(script2_info)
 
