@@ -46,6 +46,18 @@ main.py second
 
 ```
 
+## Dependencies
+The exact versions of these I used are in the environment.yml file.
+
+  - biopython
+  - entrez-direct
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+  - seqkit
+  - wget
+
 ## Pipeline and Code
 ### Main.py
 Main.py runs the pipeline automatically, except when it pauses for the user to run BLASTp online. While I initially attempted to call NCBI blast locally with biopython or bash, this proved to take far longer than using the web interface. Furthermore, I decided it was better for the user to use their judgement when selecting proteins as references, rather than write code to perform that selection.
