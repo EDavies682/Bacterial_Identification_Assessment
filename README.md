@@ -47,8 +47,8 @@ main.py second
 ```
 
 ## Dependencies
-The exact versions of these I used are in the environment.yml file.
 
+Software:
   - biopython
   - entrez-direct
   - matplotlib
@@ -57,6 +57,17 @@ The exact versions of these I used are in the environment.yml file.
   - scipy
   - seqkit
   - wget
+
+R Packages:
+  - ggplot2
+  - cluster
+  - tidyverse
+  - Biostrings
+  - pheatmap
+  - phangorn
+  - phytools
+  - patchwork
+  - treesurgeon
 
 ## Pipeline and Code
 ### Main.py
