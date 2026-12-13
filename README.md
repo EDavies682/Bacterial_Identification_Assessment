@@ -65,8 +65,11 @@ This script first converts representative DNA sequences into amino acid sequence
 
 ### NCBI BLASTp
 
+
 Requirements: Accessions of desired homologues must be placed in the text file: Output/Sequences/References/ref_seqs.txt. Each accession must be on its own line.
 An accession of an outgroup must be selected and placed last.
+
+The ref_seqs.txt from when I ran the pipeline is already there and can be used, or replaced.
 
 What I did specifically:
 When running the BLASTp on the NCBI website, I selected the clustered non-redundant protein database, in order to maximise taxonomic breadth. I filtered the hits to include only those with 100% percentage coverage to reduce gaps in the future alignment, and an e-value of 1e-5 or less, to ensure that the relation was statistically significant. I then selected the four hits with the highest percentage identity to the queries. Following this, I re-ran blast with the non-redundant protein database, to increase my chances of getting a hit, and pre-filtered to exclude the phyla Actinomycetota and Bacillota, as their common ancestor is also the common ancestor of the homologues returned by the previous BLASTp search. Once again, I filtered the hits to include only those with 100% percentage coverage and an e-value of 1e-5 or less. I searched for a hit belonging to any of the phyla Chloroflexota, Dormibacterota, Armatimonadota, or Eremiobacterota, as these are the phyla closely related to Actinomycetota and Bacillota. However, I avoided CPR as they have highly streamlined genomes. With these criteria and filters, I selected the blast hit with the highest percentage identity to any query.
