@@ -25,9 +25,11 @@ To run the full pipeline or the first half, which will pause to allow NCBI BLAST
 
 ```bash
 
-main.py
+python main.py
 
 ```
+(or python3 main.py)
+
 Then, when prompted, run NCBI BLASTp save results in the specified file and directory, and type "resume" to continue. Alternatively, type "end" to terminate.
 
 If BLASTp has been previously run and accessions for desired proteins have already been placed in Output/Sequences/References/ref_seqs.txt, the pipeline can be ran without stopping:
