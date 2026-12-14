@@ -74,7 +74,10 @@ R Packages:
 Main.py runs the pipeline automatically, except when it pauses for the user to run BLASTp online. While I initially attempted to call NCBI blast locally with biopython or bash, this proved to take far longer than using the web interface. Furthermore, I decided it was better for the user to use their judgement when selecting proteins as references, rather than write code to perform that selection.
 
 ### sort_files.sh
-This concatenates all the FASTA files into one and creates a csv which stores which outlet each sequence came from. It then performs multiple sequence alignment (msa) on all of the DNA sequences, using MAFFT (–auto, –adjustdirection). The "auto" flag allows MAFFT to automatically select the alignment strategy based on the data provided, while the "adjustdirection" flag lets MAFFT reverse the direction of sequences where it aids alignment.
+This concatenates all the FASTA files into one and creates a csv which stores which outlet each sequence came from.
+
+### DNA MSA
+main.py then calls the shell to perform multiple sequence alignment (msa) on all of the DNA sequences, using MAFFT (–auto, –adjustdirection). The "auto" flag allows MAFFT to automatically select the alignment strategy based on the data provided, while the "adjustdirection" flag lets MAFFT reverse the direction of sequences where it aids alignment.
 
 ### JC69_PCoA.R
 This script calculates pairwise distances for the alignment, using the Jukes-Cantor model (JC69) to account for substitutions that are not directly observed. This is especially important given this particular dataset which involves bacterial sequences from different phyla. The resulting distance matrix was used as the basis for principle coordinate analysis (PCoA).
@@ -97,9 +100,11 @@ The ref_seqs.txt from when I ran the pipeline is already there and can be used, 
 What I did specifically:
 When running the BLASTp on the NCBI website, I selected the clustered non-redundant protein database, in order to maximise taxonomic breadth. I filtered the hits to include only those with 100% percentage coverage to reduce gaps in the future alignment, and an e-value of 1e-5 or less, to ensure that the relation was statistically significant. I then selected the four hits with the highest percentage identity to the queries. Following this, I re-ran blast with the non-redundant protein database, to increase my chances of getting a hit, and pre-filtered to exclude the phyla Actinomycetota and Bacillota, as their common ancestor is also the common ancestor of the homologues returned by the previous BLASTp search. Once again, I filtered the hits to include only those with 100% percentage coverage and an e-value of 1e-5 or less. I searched for a hit belonging to any of the phyla Chloroflexota, Dormibacterota, Armatimonadota, or Eremiobacterota, as these are the phyla closely related to Actinomycetota and Bacillota. However, I avoided CPR as they have highly streamlined genomes. With these criteria and filters, I selected the blast hit with the highest percentage identity to any query.
 
+After reading the accessions selected BLASTp hits from the required text file, main.py will automatically download the proteins.
+
 ### prot_mafft.sh
-After reading the accessions selected BLASTp hits from the required text file, this code will automatically download the proteins and combine them in a file with the predicted proteins of the reference sequences.
-MAFFT (–auto) was run on the predicted proteins of reference sequences, reference proteins, and outgroup protein.
+This script combines the downloaded proteins in a file with the predicted proteins of the reference sequences.
+MAFFT (–auto) is then run on the predicted proteins of reference sequences, reference proteins, and outgroup protein.
 
 ### Tree.R
 The script evaluates three amino acid substitution models using the modelTest funciton of phangorn: JTT, WAG, and LG. The model with the highest AICcw is used to calculate distances of the aligned proteins outputted by MAFFT. AICcw is used to select the best model, as it corrects for smaller datasets, and weighs the models against each other.
