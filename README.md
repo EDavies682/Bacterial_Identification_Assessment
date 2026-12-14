@@ -115,8 +115,10 @@ The script then builds a phylogeny with neighbour joining (NJ), followed by a an
 
 ### Reflection
 I chose JC69 correction to account for multiple substitutions between the sequences. This is important, as the sequences span two phyla. For K-means, I tested k values of 2-10 and selected the value with the highest mean silhouette width. For each representative, I chose the sequence closest to the cluster mean of the first two PCoA axes. This way, the representative sequences would be closest to the centres of their clusters on the PCoA plot.
+
 When translating the representative sequences, I read all three forward reading frames, as it was unknown which was the coding frame, split the sequences based on stop codons, and saved the longest sequence for each representative.
 I chose to run BLASTp manually rather than as part of the pipeline, as calling NCBI BLASTp via code took much longer than directly using the web interface, and I decided it is better for the individual to look through the results and use their scientific judgement during selection. I chose the new clustered non-redundant protein database in order to increase the taxonomic breadth of the BLASTp hits. The outgroup I chose comes from a phyla closely related to Actinomycetota and Bacillota.
+
 I tested the JTT, WAG and LG amino acid substitution models, which are frequently used in phylogenetics. While they were trained on eukaryotic nuclear proteins, these were taken from multiple taxa, so these models are more suitable than others available with Phangorn for handling this specific data, which contains sequences from different phyla of bacteria. I used AICcw to assess these models, as it can correct for the small dataset and weighs the models against each other.
 I tested both a NJ and ML tree so that I could compare them to see if the phylogeny remained stable with the different methods. I tested ML with bootstrapping, but limited the number of bootstraps at 100 to preserve the speed of the pipeline.
 
