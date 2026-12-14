@@ -6,7 +6,7 @@ channels:
   - defaults
   - aurora
 dependencies:
-  - mafft=7.490
+  - mafft
   - biopython=1.88
   - entrez-direct=26.0
   - matplotlib=3.11.2
