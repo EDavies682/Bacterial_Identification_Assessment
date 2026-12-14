@@ -1,11 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Created on Wed Dec  2 17:16:40 2026
-
-@author: Eleanor Davies
-"""
-
 from subprocess import call
 import pandas as pd
 import sys
