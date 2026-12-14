@@ -49,6 +49,7 @@ main.py second
 ## Dependencies
 
 Software:
+  - mafft
   - biopython
   - entrez-direct
   - matplotlib
@@ -59,6 +60,7 @@ Software:
   - wget
 
 R Packages:
+  - ape
   - ggplot2
   - cluster
   - tidyverse
